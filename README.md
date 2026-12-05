@@ -1,4 +1,3 @@
-
 # ME-Receipt (ME Network)
 
 > **Built for Meta Earth Hackathon 2026: HARBOR** by **The Trailblazers** (Erick Otieno & Mark Ongeri) | **Track:** Consumer Products & Payments
@@ -9,7 +8,7 @@
 
 ## Live Demo
 
-- **Web App:** [https://github.io](https://github.io)
+- **Web App:** https://ericko3414.github.io/ME-RECEIPT-/
 
 ---
 
@@ -42,7 +41,7 @@
 - **Verified Team Captain ME ID:** `me1nnzq78vqdq3mrg0zpsvyf3a3xk9fzst04vx0c9`
 - **Transaction Hash:** `CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595`
 - **Block Height:** `#16389805`
-- **Explorer:** [https://mec.me](https://mec.me)
+- **Explorer (Search Hash or Block Height):** https://explorer.mec.me/
 
 ---
 
@@ -60,7 +59,7 @@ ME-RECEIPT-/
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ericko3414/ME-RECEIPT-.git
    ```
 2. Open `index.html` in any modern mobile or desktop web browser (Chrome, Brave, Safari, Edge). No build tools, servers, or external packages are required.
 
