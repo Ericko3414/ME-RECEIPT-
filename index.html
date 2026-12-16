@@ -58,7 +58,7 @@
     <button type="button" class="tip" data-p="10">10%</button>
     <button type="button" class="tip" data-p="15">15%</button>
   </div>
-  <div class="gas"><span>Est. ME Network Gas Fee:</span><b id="gp">0.000100 MEC</b></div>
+  <div class="gas"><span>Est. ME Network Gas Fee:</span><b id="gp">0.00010966 MEC</b></div>
   <button type="button" id="pay" class="pay">🔒 Pay &amp; Lock in Escrow</button>
 
   <div id="rec" class="rec">
@@ -92,17 +92,17 @@
 </div>
 <script>
 (function(){
-  var tip=0,oid="",sn="",cu="",ve="",tot=0,cr="MECS",gf=0.0001,firstTx=true;
+  var tip=0,oid="",sn="",cu="",ve="",tot=0,cr="MECS",gf=0.00010966,firstTx=true;
   var VERIFIED_HASH="CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595";
   var $=function(i){return document.getElementById(i)};
-  var fee=function(x){return Number((0.0001+Math.max(0,parseFloat(x)||0)*0.00001).toFixed(6))};
+  var fee=function(x){return Number((0.00010965+Math.max(0,parseFloat(x)||0)*0.00001).toFixed(8))};
   var hsh=function(){
     var chars="0123456789ABCDEF",out="";
     for(var i=0;i<64;i++)out+=chars[Math.floor(Math.random()*16)];
     return out;
   };
   var fmt=function(n){return n<0.01?n.toFixed(4):n.toFixed(2)};
-  function upd(){$("gp").textContent=fee($("a").value).toFixed(6)+" MEC"}
+  function upd(){$("gp").textContent=fee($("a").value).toFixed(8)+" MEC"}
   function bar(code){
     var p="1010110",c=code.replace(/[^A-Z0-9]/gi,"").toUpperCase();
     for(var i=0;i<c.length;i++)p+=((c.charCodeAt(i)*37+i*13)%256).toString(2).padStart(8,"0")+"01";
@@ -128,8 +128,8 @@
     $("rec").className="rec";$("st").className="st";$("st").textContent="🔒 Funds Locked in ME Escrow";
     $("rf").style.display="none";$("rid").textContent=oid;$("sn").textContent=sn;
     $("sum").textContent=cu+" locked payment with "+ve+" for "+($("it").value||"Item");
-    $("sub").textContent=fmt(am)+" "+cr;$("tp").textContent=fmt(tp)+" "+cr;$("gf").textContent=gf.toFixed(6)+" MEC";
-    $("tot").textContent=cr==="MECS"?tot.toFixed(6)+" MECS":fmt(tot)+" USDT (+ "+gf.toFixed(6)+" MEC gas)";
+    $("sub").textContent=fmt(am)+" "+cr;$("tp").textContent=fmt(tp)+" "+cr;$("gf").textContent=gf.toFixed(8)+" MEC";
+    $("tot").textContent=cr==="MECS"?tot.toFixed(8)+" MECS":fmt(tot)+" USDT (+ "+gf.toFixed(8)+" MEC gas)";
     $("oc").textContent=$("cid").value;$("ov").textContent=$("vid").value;$("tm").textContent=new Date().toLocaleString();
     var isDefaultMatch=firstTx && $("cid").value.trim()==="me1nnzq78vqdq3mrg0zpsvyf3a3xk9fzst04vx0c9" && $("vid").value.trim()==="me13jdfz480fq8gn4m8cwp9p9zvq27p7nvzqfn" && am===0.001;
     $("hx").textContent=isDefaultMatch?VERIFIED_HASH:hsh();
@@ -149,7 +149,7 @@
   $("rfd").onclick=function(){
     $("rec").className="rec ref";$("st").className="st rfd";$("st").textContent="↩ Escrow Refunded - Immutable Adjustment";
     var r="#ME-REF-"+Math.floor(1e3+Math.random()*9e3);$("rid").textContent=r;$("rf").textContent="Original: "+oid;$("rf").style.display="block";
-    $("gf").textContent=gf.toFixed(6)+" MEC + 0.000100 MEC (refund)";$("tm").textContent=new Date().toLocaleString();$("hx").textContent=hsh();
+    $("gf").textContent=gf.toFixed(8)+" MEC + 0.00010000 MEC (refund)";$("tm").textContent=new Date().toLocaleString();$("hx").textContent=hsh();
     $("hd").textContent="Mutual Refund Resolution - "+cu+" & "+ve+" Agreed";
     $("tt").textContent="Congratulations, "+cu+"! Your funds are safely refunded on ME Network!";
     $("ts").textContent="Still the cheapest network around - feel free to shop again with "+ve+" anytime!";
