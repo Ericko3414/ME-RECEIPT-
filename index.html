@@ -143,3 +143,25 @@
     $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
     $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
     $("tt").textContent="Congratulations, "+cu+"! Enjoy cheap, fast payments on ME Network!";
+  $("rel").onclick=function(){
+    $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
+    $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
+    $("tt").textContent="Congratulations, "+cu+"! Enjoy cheap, fast payments on ME Network!";
+    $("ts").textContent="Thank you for shopping with "+ve+" - come back and shop again anytime!";
+    $("rel").disabled=true;$("rfd").disabled=true;
+  };
+  $("rfd").onclick=function(){
+    $("rec").className="rec ref";$("st").className="st rfd";$("st").textContent="↩ Escrow Refunded - Immutable Adjustment";
+    var r="#ME-REF-"+Math.floor(1e3+Math.random()*9e3);$("rid").textContent=r;$("rf").textContent="Original: "+oid;$("rf").style.display="block";
+    $("gf").textContent=gf.toFixed(8)+" MEC + 0.00010000 MEC (refund)";$("tm").textContent=new Date().toLocaleString();$("hx").textContent=hsh();
+    $("hd").textContent="Mutual Refund Resolution - "+cu+" & "+ve+" Agreed";
+    $("tt").textContent="Congratulations, "+cu+"! Your funds are safely refunded on ME Network!";
+    $("ts").textContent="Still the cheapest network around - feel free to shop again with "+ve+" anytime!";
+    bar(r.slice(1));mrz(sn,cu,ve,tot,cr,true);$("rel").disabled=true;$("rfd").disabled=true;
+  };
+  $("rst").onclick=function(){$("rec").style.display="none"};
+  upd();
+})();
+</script>
+</body>
+</html>
