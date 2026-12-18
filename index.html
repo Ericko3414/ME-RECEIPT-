@@ -58,7 +58,7 @@
     <button type="button" class="tip" data-p="10">10%</button>
     <button type="button" class="tip" data-p="15">15%</button>
   </div>
-  <div class="gas"><span>Est. ME Network Gas Fee:</span><b id="gp">0.00010001 MEC</b></div>
+  <div class="gas"><span>Est. ME Network Gas Fee:</span><b id="gp">0.00010966 MEC</b></div>
   <button type="button" id="pay" class="pay">🔒 Pay &amp; Lock in Escrow</button>
 
   <div id="rec" class="rec">
@@ -92,10 +92,10 @@
 </div>
 <script>
 (function(){
-  var tip=0,oid="",sn="",cu="",ve="",tot=0,cr="MECS",gf=0.00010001,firstTx=true;
+  var tip=0,oid="",sn="",cu="",ve="",tot=0,cr="MECS",gf=0.00010966,firstTx=true;
   var VERIFIED_HASH="CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595";
   var $=function(i){return document.getElementById(i)};
-  var fee=function(x){return Number((0.0001+Math.max(0,parseFloat(x)||0)*0.00001).toFixed(8))};
+  var fee=function(x){return Number((0.0001+Math.max(0,parseFloat(x)||0)*0.00966).toFixed(8))};
   var hsh=function(){
     var chars="0123456789ABCDEF",out="";
     for(var i=0;i<64;i++)out+=chars[Math.floor(Math.random()*16)];
@@ -143,25 +143,3 @@
     $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
     $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
     $("tt").textContent="Congratulations, "+cu+"! Enjoy cheap, fast payments on ME Network!";
-  $("rel").onclick=function(){
-    $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
-    $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
-    $("tt").textContent="Congratulations, "+cu+"! Enjoy cheap, fast payments on ME Network!";
-    $("ts").textContent="Thank you for shopping with "+ve+" - come back and shop again anytime!";
-    $("rel").disabled=true;$("rfd").disabled=true;
-  };
-  $("rfd").onclick=function(){
-    $("rec").className="rec ref";$("st").className="st rfd";$("st").textContent="↩ Escrow Refunded - Immutable Adjustment";
-    var r="#ME-REF-"+Math.floor(1e3+Math.random()*9e3);$("rid").textContent=r;$("rf").textContent="Original: "+oid;$("rf").style.display="block";
-    $("gf").textContent=gf.toFixed(8)+" MEC + 0.00010000 MEC (refund)";$("tm").textContent=new Date().toLocaleString();$("hx").textContent=hsh();
-    $("hd").textContent="Mutual Refund Resolution - "+cu+" & "+ve+" Agreed";
-    $("tt").textContent="Congratulations, "+cu+"! Your funds are safely refunded on ME Network!";
-    $("ts").textContent="Still the cheapest network around - feel free to shop again with "+ve+" anytime!";
-    bar(r.slice(1));mrz(sn,cu,ve,tot,cr,true);$("rel").disabled=true;$("rfd").disabled=true;
-  };
-  $("rst").onclick=function(){$("rec").style.display="none"};
-  upd();
-})();
-</script>
-</body>
-</html>
