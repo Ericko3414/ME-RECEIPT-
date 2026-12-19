@@ -1,58 +1,63 @@
 ME-RECEIPT (ME Network)
 
-Built for Meta Earth Hackathon 2026: HARBOR by The Trailblazers (Erick Otieno & Mark Ongeri) | Track: Consumer Products & Payments
-ME-Receipt is a lightweight, mobile-first escrow payment and digital receipt prototype built for the Meta Earth (ME) Network. Everyday crypto transactions often leave buyers exposed to non-delivery and sellers exposed to payment disputes. ME-Receipt solves this with instant pre-filled checkout, strict escrow state locking, currency-aware micro gas fees, verifiable serial tracking, unique optical scan codes, and immutable refund records—powered by ultra-low MEC network gas fees.
+Hackathon: Meta Earth Hackathon 2026: HARBOR | Team: The Trailblazers (Erick Otieno & Mark Ongeri) | Track: Consumer Products & Payments
+Project Summary: ME-Receipt is a mobile-first escrow payment and digital receipt web application built for the Meta Earth (ME) Network. It eliminates buyer non-delivery risk and seller payment disputes through pre-filled instant checkout, strict escrow state locking, currency-aware micro gas fees, deterministic 1D SVG barcodes & MRZ scan codes, and immutable refund records.
 
-Live Demo
+🔗 Live Deployment
 
-• Web App: https://ericko3414.github.io/ME-RECEIPT-/
+• 🔗 Web App URL: https://ericko3414.github.io/ME-RECEIPT-/
+• 🔗 GitHub Repository: https://github.com/ericko3414/ME-RECEIPT-
 
-Key Features
+Core Features & Technical Specifications
 
-• Pre-Filled Instant Checkout: Customer Name, Customer ME ID, Vendor Name, Vendor ME ID, and Item details are already populated when the app opens, eliminating manual typing errors and speeding up mobile payments.
-• Dual-Currency Escrow Locking (MECS & USDT): Supports both native MECS and USDT payments. Once locked in ME Escrow, all input fields and payment controls remain locked until the transaction is settled.
-• Currency-Aware Dynamic Gas Fees (MEC): Estimates real-time ME Network gas fees starting at 0.00010966 MEC for native MECS transfers (0.001 amount), scales proportionally with transaction value, increases slightly when USDT is selected (0.00015466 MEC) to reflect token smart-contract overhead, and resets cleanly to 0.00000000 MEC when the amount is 0.
-• Exact Optional Customer Tipping: Built-in 0%, 5%, 10%, and 15% tip presets calculate with full micro-decimal precision (e.g., 5% of 0.001 MECS = 0.00005 MECS) without rounding distortion.
-• Mutual Agreement & Satisfaction Badge (🤝): Visually confirms equal escrow terms upon locking (Equal Escrow Terms - Both Parties Agreed) and updates to verified mutual satisfaction once delivery is confirmed or a refund is resolved.
-• Unique Code & MRZ Scan Verification: Generates a deterministic 1D barcode alongside a 3-line Machine-Readable Zone (IDME...) encoding the receipt serial number, date, currency, total amount, and party names.
-• Immutable Refund Mode: Issues a linked #ME-REF-XXXX adjustment receipt that references the original receipt ID (#ME-XXXXXX) without altering historical records.
-• Zero-Dependency Single-File Architecture: Runs directly in any mobile or desktop browser with pure HTML, CSS, and vanilla JavaScript.
+• Pre-Filled Instant Checkout: Auto-populates Customer Name, Customer ME ID, Vendor Name, Vendor ME ID, and Item / Service on initialization to eliminate manual input errors on mobile devices.
+• Dual-Currency Escrow (MECS & USDT): Supports native MECS and token USDT transactions with strict UI form locking upon triggering Pay & Lock in Escrow.
+• Currency-Aware Dynamic Gas Engine (MEC):
+	• Minimum Network Gas Fee: Enforces a baseline minimum of 0.0001 MEC for any valid transfer on ME Network.
+	• Zero-Amount Validation: Outputs 0.00000000 MEC when input amount equals 0 or empty.
+	• Native MECS Gas Formula: Computes 0.00010965 + (amount × 0.00001) (0.00010966 MEC at 0.001 transfer value).
+	• Token USDT Gas Formula: Appends +0.00004500 MEC smart-contract transfer overhead (0.00015466 MEC at 0.001 transfer value).
+• Exact Micro-Decimal Tipping: Evaluates 0%, 5%, 10%, and 15% tip presets to 8 decimal places without rounding distortion (e.g., 5% of 0.001 MECS = 0.00005 MECS).
+• Mutual Agreement & Satisfaction Badge (🤝): Renders Equal Escrow Terms - [Customer] & [Vendor] Agreed on lock and transitions to Both Parties Satisfied or Mutual Refund Resolution upon settlement.
+• Deterministic 1D SVG Barcode & 3-Line MRZ Scan: Encodes Receipt Serial Number (ME-SN-2026-XXXX), Date (YYMMDD), Currency (MECS / USDT), Total Amount, and Party Identifiers into a vector <svg> barcode and IDME... Machine-Readable Zone (MRZ).
+• Immutable Refund Mode: Generates a linked #ME-REF-XXXX adjustment record referencing the original #ME-XXXXXX receipt ID and appending + 0.00010000 MEC (refund) without altering prior records.
+• Zero-Dependency Single-File Architecture: Packaged in a single index.html file using HTML5, CSS3, and Vanilla JavaScript with zero external dependencies.
 
-How the Escrow Flow Works
+Escrow State Machine Workflow
 
-1. Review Pre-Filled Payment Details: Confirm the pre-filled Customer Name, Customer ME ID, Vendor Name, Vendor ME ID, and Item/Service description, then enter an Amount (MECS or USDT) and select an optional Tip percentage (0%–15%).
-2. Pay & Lock in Escrow: Tap Pay & Lock in Escrow to freeze the checkout form and generate a verified receipt displaying the Receipt No, Serial No (SN), itemized Subtotal / Tip / Gas Fee, Transaction Hash, Unique Barcode, and MRZ Scan.
-3. Settle or Refund:
-	• Confirm Delivery: Releases locked funds to the vendor, updates the 🤝 badge to verified mutual satisfaction, and unlocks + New Payment.
-	• Issue Refund: Switches the receipt into Refund Mode, creating an immutable adjustment record linked to the original receipt and unlocking + New Payment.
-4. Start Next Transaction: Tap + New Payment to clear the active receipt and unlock the form for the next customer checkout.
+1. State 0 — Checkout Input (UNLOCKED): Verify pre-filled fields, input Amount (> 0), select Currency (MECS | USDT), and select Optional Tip (0% | 5% | 10% | 15%).
+2. State 1 — Escrow Locked (LOCKED): Trigger 🔒 Pay & Lock in Escrow to disable all checkout inputs, tip presets, and + New Payment, generating the Digital Receipt, Tx Hash, 1D SVG Barcode, and MRZ Block.
+3. State 2 — Final Settlement (RELEASED | REFUNDED):
+	• Option A — ✅ Confirm Delivery: Releases locked funds to Vendor, disables settlement controls, and enables + New Payment.
+	• Option B — ↩ Issue Refund: Switches receipt to Refund Mode (#ME-REF-XXXX), links original receipt ID, disables settlement controls, and enables + New Payment.
+4. State 3 — Session Reset (+ New Payment): Hides the active receipt panel and unlocks all checkout controls for the next transaction.
 
-ME Network Verification (On-Chain Evidence)
+🔗 ME Network Verification (On-Chain Evidence)
 
-• Network: ME HUB (Success)
+• Network: ME HUB (Status: Success)
 • Verified Team Captain ME ID: me1nnzq78vqdq3mrg0zpsvyf3a3xk9fzst04vx0c9
-• Transaction Hash: CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595
+• Verified Transaction Hash: CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595
 • Block Height: #16389805
-• Explorer (Search Hash or Block Height): https://explorer.mec.me/
+• 🔗 Block Explorer: https://explorer.mec.me/
 
-Project Structure
+Repository Structure
 
 text
 ME-RECEIPT-/
-├── index.html      # Complete self-contained UI, escrow state machine, barcode & MRZ generator
-└── README.md       # Project documentation
+├── index.html      # Self-contained UI, escrow state machine, gas engine, SVG barcode & MRZ generator
+└── README.md       # Machine-readable project specification and on-chain verification documentation
 Use code with caution.
 
-Running Locally
+Local Execution
 
-1. Clone or download this repository:bash
+1. Clone Repository:bash
 git clone https://github.com/ericko3414/ME-RECEIPT-.git
 Use code with caution.
-2. Open index.html in any modern mobile or desktop web browser (Chrome, Brave, Safari, Edge). No build tools, servers, or external packages are required.
+2. Launch Application: Open index.html directly in Chrome, Brave, Safari, or Edge on mobile or desktop.
 
-Future Roadmap
+🔗 Future Roadmap
 
-• Phase 1 — On-Chain Integration: Connect directly to live Meta Earth (ME ID) wallet signing and deploy audited escrow smart contracts.
-• Phase 2 — Instant Merchant Checkout: Add QR payment link generation for fast point-of-sale customer scanning.
-• Phase 3 — Receipt Export & History: Support downloadable PDF/image receipt exports and local transaction history.
-Built for Meta Earth Hackathon 2026: HARBOR by The Trailblazers (Lead Builder: Erick Otieno) • Track: Consumer Products & Payments • Powered by Meta Earth (ME) Network.
+• 🔗 Phase 1 — On-Chain Wallet Integration: Direct Meta Earth (ME ID) wallet signing and audited escrow smart-contract deployment.
+• 🔗 Phase 2 — Merchant Point-of-Sale QR: Dynamic QR invoice generation for instant mobile customer scanning.
+• 🔗 Phase 3 — Receipt Export & Ledger: Downloadable PNG / PDF receipt export and local transaction history storage.
+Event: Meta Earth Hackathon 2026: HARBOR | Team: The Trailblazers | Lead Builder: Erick Otieno | Track: Consumer Products & Payments | Infrastructure: Meta Earth (ME) Network.
