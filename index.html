@@ -48,7 +48,7 @@
   <label>Item / Service</label><input id="it" value="Lunch & Juice">
   <label>Amount & Currency</label>
   <div class="row">
-    <input id="a" type="number" value="0.001" min="0.0001" step="0.0001" style="flex:2">
+    <input id="a" type="number" value="0.001" min="0" step="0.0001" style="flex:2">
     <select id="cur" style="flex:1"><option>MECS</option><option>USDT</option></select>
   </div>
   <label>Optional Tip</label>
@@ -96,7 +96,9 @@
   var VERIFIED_HASH="CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595";
   var $=function(i){return document.getElementById(i)};
   var fee=function(x,c){
-    var base=0.00010965+Math.max(0,parseFloat(x)||0)*0.00001;
+    var val=parseFloat(x);
+    if(!val||val<=0)return 0;
+    var base=0.00010965+val*0.00001;
     var tokenExtra=(c==="USDT")?0.00004500:0;
     return Number((base+tokenExtra).toFixed(8));
   };
@@ -125,10 +127,16 @@
     b.onclick=function(){tip=+b.dataset.p;document.querySelectorAll(".tip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")};
   });
   $("a").oninput=upd;
+  $("a").onchange=upd;
   $("cur").onchange=upd;
   $("pay").onclick=function(){
+    var rawAm=parseFloat($("a").value);
+    if(!rawAm||rawAm<=0){
+      alert("Please enter an amount greater than 0.");
+      return;
+    }
     cu=$("c").value.trim()||"Customer";ve=$("v").value.trim()||"Vendor";cr=$("cur").value;
-    var am=Math.max(0.0001,parseFloat($("a").value)||0),tp=am*(tip/100);gf=fee(am,cr);
+    var am=rawAm,tp=am*(tip/100);gf=fee(am,cr);
     tot=cr==="MECS"?am+tp+gf:am+tp;oid="#ME-"+Math.floor(1e5+Math.random()*9e5);sn="ME-SN-2026-"+Math.floor(1e3+Math.random()*9e3);
     $("rec").className="rec";$("st").className="st";$("st").textContent="🔒 Funds Locked in ME Escrow";
     $("rf").style.display="none";$("rid").textContent=oid;$("sn").textContent=sn;
@@ -145,8 +153,6 @@
     bar(sn);mrz(sn,cu,ve,tot,cr,false);$("rel").disabled=false;$("rfd").disabled=false;$("rec").style.display="block";
   };
   $("rel").onclick=function(){
-    $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
-    $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
   $("rel").onclick=function(){
     $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
     $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
