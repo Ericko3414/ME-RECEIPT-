@@ -11,7 +11,7 @@
 ## **🔗 Live Deployment**
 
 - **Web App URL:** https://ericko3414.github.io/ME-RECEIPT-/
-- **GitHub Repository:** https://github.com/ericko3414/ME-RECEIPT-
+- **GitHub Repository:** https://github.com/ericko3414/ME-RECEIPT-/
 
 ---
 
@@ -87,7 +87,7 @@ ME-RECEIPT-/
 
 1. **Clone Repository:**
    ```bash
-   git clone https://github.com/ericko3414/ME-RECEIPT-.git
+   git clone https://github.com/ericko3414/ME-RECEIPT-/.git
    ```
 2. **Launch Application:**
    - Open **`index.html`** directly in **Chrome**, **Brave**, **Safari**, or **Edge** on mobile or desktop.
@@ -102,4 +102,4 @@ ME-RECEIPT-/
 
 ---
 
-**Built for Meta Earth Hackathon 2026: HARBOR** | **Team:** The Trailblazers (**Lead Builder:** Erick Otieno) | **Track:** Consumer Products & Payments | **Powered by:** Meta Earth (ME) Network
+**Built for Meta Earth Hackathon 2026: HARBOR** | **Team:** The Trailblazers (**Lead Builder:** Erick Otieno) | **Track:** Consumer Products & Payments | **Powered by:** Meta Earth (ME) Network.
