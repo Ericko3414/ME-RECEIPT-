@@ -23,7 +23,7 @@
   .st.rel{background:#0f253e;color:#7dd3fc}
   .st.rfd{background:#3b171d;color:#fecaca}
   .meta{background:#0d1b20;padding:7px 9px;border-radius:6px;border-left:3px solid #fbbf24;margin-bottom:8px;font-family:monospace;font-size:11.5px}
-  .mono{font-family:monospace;font-size:10.5px;color:#93c5fd;word-break:all}
+  .mono{font-family:monospace;font-size:10.5px;color:#93c5fd;word-break:break-all}
   .hand{display:flex;align-items:center;justify-content:center;gap:7px;background:#064e3b;border:1px solid #10b98188;color:#a7f3d0;padding:8px;border-radius:7px;margin-top:8px;font-size:12px;font-weight:bold;text-align:center}
   .hand i{font-style:normal;font-size:18px}
   .thx{margin-top:8px;padding:9px;background:#0d2b24;border:1px dashed #10b98188;border-radius:7px;text-align:center;font-size:11.5px;color:#cbd5e1}
@@ -48,7 +48,7 @@
   <label>Item / Service</label><input id="it" value="Lunch & Juice">
   <label>Amount & Currency</label>
   <div class="row">
-    <input id="a" type="number" value="0.001" min="0" step="0.0001" style="flex:2">
+    <input id="a" type="number" value="0.001" min="0.0001" step="0.0001" style="flex:2">
     <select id="cur" style="flex:1"><option>MECS</option><option>USDT</option></select>
   </div>
   <label>Optional Tip</label>
@@ -95,14 +95,18 @@
   var tip=0,oid="",sn="",cu="",ve="",tot=0,cr="MECS",gf=0.00010966,firstTx=true;
   var VERIFIED_HASH="CFBCF2FFF8C69164416967EB006F0B6E3DD6759BBE5F15229FD64778F44C0595";
   var $=function(i){return document.getElementById(i)};
-  var fee=function(x){return Number((0.0001+Math.max(0,parseFloat(x)||0)*0.00966).toFixed(8))};
+  var fee=function(x,c){
+    var base=0.00010965+Math.max(0,parseFloat(x)||0)*0.00001;
+    var tokenExtra=(c==="USDT")?0.00004500:0;
+    return Number((base+tokenExtra).toFixed(8));
+  };
   var hsh=function(){
     var chars="0123456789ABCDEF",out="";
     for(var i=0;i<64;i++)out+=chars[Math.floor(Math.random()*16)];
     return out;
   };
   var fmt=function(n){return n<0.01?n.toFixed(4):n.toFixed(2)};
-  function upd(){$("gp").textContent=fee($("a").value).toFixed(8)+" MEC"}
+  function upd(){$("gp").textContent=fee($("a").value,$("cur").value).toFixed(8)+" MEC"}
   function bar(code){
     var p="1010110",c=code.replace(/[^A-Z0-9]/gi,"").toUpperCase();
     for(var i=0;i<c.length;i++)p+=((c.charCodeAt(i)*37+i*13)%256).toString(2).padStart(8,"0")+"01";
@@ -121,9 +125,10 @@
     b.onclick=function(){tip=+b.dataset.p;document.querySelectorAll(".tip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")};
   });
   $("a").oninput=upd;
+  $("cur").onchange=upd;
   $("pay").onclick=function(){
     cu=$("c").value.trim()||"Customer";ve=$("v").value.trim()||"Vendor";cr=$("cur").value;
-    var am=Math.max(0,parseFloat($("a").value)||0),tp=am*(tip/100);gf=fee(am);
+    var am=Math.max(0.0001,parseFloat($("a").value)||0),tp=am*(tip/100);gf=fee(am,cr);
     tot=cr==="MECS"?am+tp+gf:am+tp;oid="#ME-"+Math.floor(1e5+Math.random()*9e5);sn="ME-SN-2026-"+Math.floor(1e3+Math.random()*9e3);
     $("rec").className="rec";$("st").className="st";$("st").textContent="🔒 Funds Locked in ME Escrow";
     $("rf").style.display="none";$("rid").textContent=oid;$("sn").textContent=sn;
@@ -142,7 +147,6 @@
   $("rel").onclick=function(){
     $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
     $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
-    $("tt").textContent="Congratulations, "+cu+"! Enjoy cheap, fast payments on ME Network!";
   $("rel").onclick=function(){
     $("st").className="st rel";$("st").textContent="✅ Delivery Confirmed - Funds Released";
     $("hd").textContent="Both Parties Satisfied - "+cu+" & "+ve+" Verified";
