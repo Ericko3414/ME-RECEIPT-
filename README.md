@@ -1,5 +1,6 @@
 ME-RECEIPT (ME Network)
 
+
 Hackathon: Meta Earth Hackathon 2026: HARBOR
 Team: The Trailblazers (Erick Otieno & Mark Ongeri)
 Track: Consumer Products & Payments
@@ -8,6 +9,7 @@ ME-Receipt is a mobile-first escrow payment and digital receipt web application 
 🔗 Live Deployment
 
 • Web App URL: https://ericko3414.github.io/ME-RECEIPT-/
+
 • GitHub Repository: https://github.com/ericko3414/ME-RECEIPT-
 
 Core Features & Technical Specifications
@@ -56,14 +58,17 @@ Repository Structure
 
 text
 ME-RECEIPT-/
-├── index.html      # Self-contained UI, escrow state machine, gas engine, SVG barcode & MRZ generator
-└── README.md       # Project specification and on-chain verification documentation
+├── index.html   
+# Self-contained UI, escrow state machine, gas engine, SVG barcode & MRZ generator
+└── README.md     
+
+# Project specification and on-chain verification documentation
 Use code with caution.
 
 Local Execution
 
 1. Clone Repository:bash
-git clone https://github.com/ericko3414/ME-RECEIPT-.git
+git clone https://github.com/ericko3414/ME-RECEIPT-/.git
 Use code with caution.
 2. Launch Application:
 	• Open index.html directly in Chrome, Brave, Safari, or Edge on mobile or desktop.
@@ -73,4 +78,7 @@ Use code with caution.
 • 🔗 Phase 1 — On-Chain Wallet Integration: Direct Meta Earth (ME ID) wallet signing and audited escrow smart-contract deployment.
 • 🔗 Phase 2 — Merchant Point-of-Sale QR: Dynamic QR invoice generation for instant mobile customer scanning.
 • 🔗 Phase 3 — Receipt Export & Ledger: Downloadable PNG / PDF receipt export and local transaction history storage.
-Built for Meta Earth Hackathon 2026: HARBOR | Team: The Trailblazers (Lead Builder: Erick Otieno) | Track: Consumer Products & Payments | Powered by: Meta Earth (ME) Network
+
+
+Built for Meta Earth Hackathon(HARBOR)2026:
+| Team: The Trailblazers (Lead Builder: Erick Otieno) | Track: Consumer Products & Payments | Powered by: Meta Earth (ME) Network.
