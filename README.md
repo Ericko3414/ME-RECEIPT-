@@ -1,4 +1,4 @@
-# ME-Receipt (ME Network)
+# ME-RECEIPT (ME Network)
 
 > **Built for Meta Earth Hackathon 2026: HARBOR** by **The Trailblazers** (Erick Otieno & Mark Ongeri) | **Track:** Consumer Products & Payments
 
