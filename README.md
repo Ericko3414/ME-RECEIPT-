@@ -19,7 +19,7 @@
 - **Dynamic Micro Gas Fees (`MEC`):** Estimates and applies ultra-cheap ME Network gas fees starting at `0.0001 MEC` and scaling slightly with the transaction amount.
 - **Optional Customer Tipping:** Built-in `0%`, `5%`, `10%`, and `15%` tip presets automatically calculated into the receipt subtotal.
 - **Mutual Agreement & Satisfaction Badge (`🤝`):** Visually confirms equal escrow terms upon locking and verifies mutual satisfaction once delivery is confirmed or a refund is resolved.
-- **Unique Code & MIRZ Scan Verification:** Generates a unique deterministic 1D SVG barcode alongside a 3-line machine-readable zone (`IDME...`) encoding the receipt serial number, date, currency, amount, and party names.
+- **Unique Code & MRZ Scan Verification:** Generates a unique deterministic 1D  barcode alongside a 3-line machine-readable zone (`IDME...`) encoding the receipt serial number, date, currency, amount, and party names.
 - **Immutable Refund Mode:** Issues a linked `#ME-REF-XXXX` adjustment receipt that references the original receipt ID (`#ME-XXXXXX`) without altering historical records.
 - **Zero-Dependency Single-File Architecture:** Runs directly in any mobile or desktop browser with pure HTML, CSS, and vanilla JavaScript.
 
@@ -28,7 +28,7 @@
 ## How the Escrow Flow Works
 
 1. **Review Pre-Filled Payment Details:** When the app opens, the Customer Name, Customer ME ID, Vendor Name, Vendor ME ID, and Item/Service description are already filled in; simply confirm the Amount (`MECS` or `USDT`) and select an optional Tip percentage.
-2. **Pay & Lock in Escrow:** Click **Pay & Lock in Escrow** to generate a verified receipt with a unique **Receipt No**, **Serial No (`SN`)**, **Transaction Hash**, **Unique Barcode**, and **MIRZ Scan**.
+2. **Pay & Lock in Escrow:** Click **Pay & Lock in Escrow** to generate a verified receipt with a unique **Receipt No**, **Serial No (`SN`)**, **Transaction Hash**, **Unique Barcode**, and **MRZ Scan**.
 3. **Settle or Refund:**
    - **Confirm Delivery:** Releases locked funds to the vendor and updates the `🤝` badge to verified mutual satisfaction.
    - **Issue Refund:** Switches the receipt into Refund Mode, creating an immutable adjustment record linked to the original receipt.
@@ -59,7 +59,7 @@ ME-RECEIPT-/
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/ericko3414/ME-RECEIPT-.git
+   git clone https://github.com/ericko3414/ME-RECEIPT-/.git
    ```
 2. Open `index.html` in any modern mobile or desktop web browser (Chrome, Brave, Safari, Edge). No build tools, servers, or external packages are required.
 
